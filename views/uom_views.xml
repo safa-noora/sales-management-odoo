@@ -1,0 +1,39 @@
+<odoo>
+   <record id="views_sales_uom_list" model="ir.ui.view">
+       <field name="name">sales.uom.list</field>
+       <field name="model">sales.uom</field>
+       <field name="arch" type="xml">
+           <list>
+		<field name="code"/>
+                <field name="description"/>
+                
+           </list>
+       </field>
+   </record>
+   <record id="views_sales_uom_form" model="ir.ui.view">
+       <field name="name">sales.uom.form</field>
+       <field name="model">sales.uom</field>
+       <field name="arch" type="xml">
+           <form>
+               <sheet>
+                   <group>
+                       <field name="code"/>
+                       <field name="description"/>
+                   </group>
+               </sheet>
+           </form>
+       </field>
+   </record>
+
+   <record id="action_sales_uom" model="ir.actions.act_window">
+       <field name="name">UOM</field>
+       <field name="res_model">sales.uom</field>
+       <field name="view_mode">list,form</field>
+   </record>
+
+   <menuitem id="menu_sales_uom"
+       name="UOM"
+       parent="menu_sales_configuration"
+       action="action_sales_uom"
+       sequence="40"/>
+</odoo>

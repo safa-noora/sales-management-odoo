@@ -1,0 +1,77 @@
+<odoo>
+   <record id="views_sales_order_list" model="ir.ui.view">
+       <field name="name">sales.order.list</field>
+       <field name="model">sales.order</field>
+       <field name="arch" type="xml">
+           <list>
+               <field name="name"/>
+               <field name="partner_id"/>
+               <field name="order_date"/>
+              
+               <field name="amount_total"/>
+               <field name="status"/>
+           </list>
+       </field>
+   </record>
+   <record id="views_sales_order_form" model="ir.ui.view">
+       <field name="name">sales.order.form</field>
+       <field name="model">sales.order</field>
+       <field name="arch" type="xml">
+           <form>
+               <header>
+                   <button name="action_confirm"
+                       type="object"
+                       string="Confirm"
+                       class="btn-primary"
+                       invisible="status != 'draft'"/>
+
+                   <button name="action_cancel"
+                       type="object"
+                       string="Cancel"
+                       invisible="status == 'cancelled'"/>
+
+                   <field name="status" widget="statusbar"/>
+               </header>
+               <sheet>
+                   <group>
+                       <field name="name" readonly="1"/>
+                       <field name="partner_id" readonly="status != 'draft'"/>
+                       <field name="order_date" readonly="status != 'draft'"/>
+                   </group>
+                   <notebook>
+                       <page string="Order Lines">
+                           <field name="order_line_ids" readonly="status != 'draft'">
+                               <list editable="bottom">
+                                   <field name="product_id"/>
+                                   <field name="quantity"/>
+                                   <field name="price_unit"/>
+                                   <field name="price_subtotal"/>
+                               </list>
+                           </field>
+                       </page>
+                   </notebook>
+                   <group>
+                       <field name="amount_total" readonly="1"/>
+                       
+                   </group>
+               </sheet>
+           </form>
+       </field>
+   </record>
+   <record id="action_sales_order" model="ir.actions.act_window">
+       <field name="name">Sales Orders</field>
+       <field name="res_model">sales.order</field>
+       <field name="view_mode">list,form</field>
+   </record>
+   <menuitem id="menu_sales_order"
+       name="Sales Order"
+       parent="menu_sales_management_root"
+       action="action_sales_order"
+       sequence="40"/>
+</odoo>
+
+
+
+               
+
+

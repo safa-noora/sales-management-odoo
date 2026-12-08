@@ -1,0 +1,13 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_sales_country,sales.country,model_sales_country,base.group_user,1,1,1,1
+access_sales_region,sales.region,model_sales_region,base.group_user,1,1,1,1
+access_sales_product_category,sales.product.category,model_sales_product_category,base.group_user,1,1,1,1
+access_sales_uom,sales.uom,model_sales_uom,base.group_user,1,1,1,1
+access_sales_product,sales.product,model_sales_product,base.group_user,1,1,1,1
+access_sales_customer,sales.customer,model_sales_customer,base.group_user,1,1,1,1
+access_sales_order,sales.order,model_sales_order,base.group_user,1,1,1,1
+access_sales_order_line,sales.order.line,model_sales_order_line,base.group_user,1,1,1,1
+
+
+
+
